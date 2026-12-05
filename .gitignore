@@ -1,0 +1,20 @@
+# VM disks, images and installers (large, not part of the repo)
+*.vdi
+*.vmdk
+*.vhd
+*.ova
+*.ovf
+*.iso
+*.sav
+VirtualBox VMs/
+Snapshots/
+
+# Editor and OS noise
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Keep PCAPs: they are evidence. If one grows past ~50 MB, move it out and
+# record its SHA-256 in the experiment file instead of committing it.

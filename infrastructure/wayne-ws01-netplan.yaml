@@ -1,0 +1,9 @@
+# wayne-ws01: /etc/netplan/50-lab.yaml
+# Single NIC on Internal Network DNS-LAB. No gateway: nothing is routed out of the lab.
+# Resolver (nameservers) is configured in Phase II. See experiments/01-lab-network.md
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: no
+      addresses: [10.20.30.20/24]

@@ -1,0 +1,31 @@
+; /etc/bind/zones/db.wayne-ent.internal  (oracle)
+; Authoritative zone for the fictional organization Wayne Enterprises.
+; Serial format is YYYYMMDDNN. Increment it on EVERY edit.
+; Every name ending in a dot is fully qualified. A name WITHOUT a trailing dot
+; has the zone origin appended (ns1 -> ns1.wayne-ent.internal.).
+$TTL 3600
+@   IN  SOA ns1.wayne-ent.internal. hostmaster.wayne-ent.internal. (
+            2026120601  ; serial
+            3600        ; refresh   (only matters to secondaries; none exist yet)
+            900         ; retry     (same)
+            604800      ; expire    (same)
+            300 )       ; negative-caching TTL (RFC 2308): how long NXDOMAIN may be cached
+
+; Name server and mail exchanger for the apex
+@   IN  NS  ns1.wayne-ent.internal.
+@   IN  MX  10 mail.wayne-ent.internal.
+@   IN  TXT "v=spf1 mx -all"
+
+; The three real lab machines
+ns1         IN  A       10.20.30.10
+oracle      IN  A       10.20.30.10
+wayne-ws01  IN  A       10.20.30.20
+watchtower  IN  A       10.20.30.30
+
+; Service names. These addresses are NOT live hosts (nothing answers ping).
+; They exist only so there are names to resolve in the experiments.
+www         IN  A       10.20.30.101
+www         IN  AAAA    2001:db8:20:30::101   ; documentation prefix (RFC 3849)
+mail        IN  A       10.20.30.102
+files       IN  A       10.20.30.103
+portal      IN  CNAME   www

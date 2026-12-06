@@ -1,0 +1,13 @@
+// /etc/bind/named.conf.local  (oracle, 10.20.30.10)
+// Zones this server is authoritative for.
+
+zone "wayne-ent.internal" {
+    type primary;                                   // this server holds the master copy
+    file "/etc/bind/zones/db.wayne-ent.internal";   // static zone: read-only is fine under AppArmor
+    allow-transfer { none; };                       // no AXFR to anyone
+    allow-update   { none; };                       // no dynamic updates; zone changes only via file edits
+    notify no;                                      // no secondaries exist, so no NOTIFY traffic
+};
+
+// riddler.wayne-ent.internal is intentionally NOT defined yet.
+// It is created in Phase IV, after the baseline captures exist.

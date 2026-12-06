@@ -1,0 +1,41 @@
+// /etc/bind/named.conf.options  (oracle, 10.20.30.10)
+// Phase I: restricted recursive resolver + authoritative server, query logging on.
+
+acl "lab-net" {
+    10.20.30.0/24;
+    127.0.0.1;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // Bind only to the lab interface and loopback.
+    listen-on    { 10.20.30.10; 127.0.0.1; };
+    listen-on-v6 { none; };
+
+    // Who may ask us anything at all.
+    allow-query     { lab-net; };
+
+    // Recursion is a service we only offer to the lab subnet.
+    recursion yes;
+    allow-recursion { lab-net; };
+
+    // No zone transfers to anyone (global default; zones repeat it).
+    allow-transfer  { none; };
+
+    dnssec-validation auto;
+
+    // Log every query received (needed for Phases III-V).
+    querylog yes;
+};
+
+logging {
+    channel query_log {
+        file "/var/log/named/query.log" versions 3 size 5m;
+        severity info;
+        print-time yes;
+        print-category yes;
+        print-severity yes;
+    };
+    category queries { query_log; };
+};
